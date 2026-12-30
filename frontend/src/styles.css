@@ -953,3 +953,18 @@ dialog .project-art {
 .shuffle-covers:hover { border-color: var(--orange); color: var(--orange); }
 .shuffle-covers span { margin-left: 8px; }
 @media (max-width: 700px) { .work-toolbar { flex-wrap: wrap; } .shuffle-covers { margin-left: 0; } }
+
+@media (max-width: 540px) {
+  header {
+    height: auto;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+    padding-block: 18px;
+  }
+  header nav {
+    width: 100%;
+    justify-content: space-between;
+    gap: 6px;
+  }
+}
