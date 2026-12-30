@@ -1,3 +1,4 @@
+import Writing from "./writing/Writing";
 import ScanArt, { type ScanKind } from "./ScanArt";
 import { useEffect, useId, useRef, useState } from "react";
 
@@ -298,12 +299,9 @@ export default function App() {
           </span>
         </a>
         <nav aria-label="Main navigation">
-          <a href="#work">
-            Work <sup>01</sup>
-          </a>
-          <a href="#about">
-            About <sup>02</sup>
-          </a>
+          <a href="#about">About <sup>01</sup></a>
+          <a href="#work">Work <sup>02</sup></a>
+          <a href="#writing">Writing <sup>03</sup></a>
           <a className="nav-contact" href="#contact">
             Let’s talk <span><SymbolIcon kind="up-right" /></span>
           </a>
@@ -365,10 +363,59 @@ export default function App() {
           <span>PHYSICS</span>
           <b><SymbolIcon kind="star" /></b>
         </div>
+        <section id="about" className="about-section">
+          <div className="about-title">
+            <p className="eyebrow">01 / THE PERSON BEHIND THE PLAY</p>
+            <h2>
+              Equal parts
+              <br />
+              analytical.
+              <br />
+              <em>Endlessly curious.</em>
+            </h2>
+            <span className="about-asterisk" aria-hidden="true">
+              <SymbolIcon kind="star" />
+            </span>
+          </div>
+          <div className="about-copy">
+            <h3>
+              At the intersection of systems,
+              <br />
+              stories, and learning.
+            </h3>
+            <p>
+              {data?.profile.intro ??
+                "A background in computer science and physics. A focus on the design of games for learning."}
+            </p>
+            <p>
+              I’m interested in the moments when making, experimenting, and
+              playing become ways of understanding and how we can develop technologies to foster it.
+            </p>
+            <dl>
+              <div>
+                <dt>FOUNDATION</dt>
+                <dd>
+                  Computer Science & Physics<small>Undergraduate studies · AI/ML</small>
+                </dd>
+              </div>
+              <div>
+                <dt>CURRENT CHAPTER</dt>
+                <dd>
+                  Technology, Media, and Learning
+                  <small>Master’s studies · Games for learning</small>
+                </dd>
+              </div>
+              <div>
+                <dt>APPROACH</dt>
+                <dd>Ask. Make. Play. Reflect. Repeat.</dd>
+              </div>
+            </dl>
+          </div>
+        </section>
         <section id="work" className="work-section">
           <div className="section-heading">
             <div>
-              <p className="eyebrow">01 / THE THINGS I MAKE</p>
+              <p className="eyebrow">02 / THE THINGS I MAKE</p>
               <h2>
                 Selected explorations<span className="orange">.</span>
               </h2>
@@ -451,57 +498,9 @@ export default function App() {
           </p>
           ))}
         </section>
-        <section id="about" className="about-section">
-          <div className="about-title">
-            <p className="eyebrow">02 / THE PERSON BEHIND THE PLAY</p>
-            <h2>
-              Equal parts
-              <br />
-              analytical.
-              <br />
-              <em>Endlessly curious.</em>
-            </h2>
-            <span className="about-asterisk" aria-hidden="true">
-              <SymbolIcon kind="star" />
-            </span>
-          </div>
-          <div className="about-copy">
-            <h3>
-              At the intersection of systems,
-              <br />
-              stories, and learning.
-            </h3>
-            <p>
-              {data?.profile.intro ??
-                "A background in computer science and physics. A focus on the design of games for learning."}
-            </p>
-            <p>
-              I’m interested in the moments when making, experimenting, and
-              playing become ways of understanding and how we can develop technologies to foster it.
-            </p>
-            <dl>
-              <div>
-                <dt>FOUNDATION</dt>
-                <dd>
-                  Computer Science & Physics<small>Undergraduate studies · AI/ML</small>
-                </dd>
-              </div>
-              <div>
-                <dt>CURRENT CHAPTER</dt>
-                <dd>
-                  Technology, Media, and Learning
-                  <small>Master’s studies · Games for learning</small>
-                </dd>
-              </div>
-              <div>
-                <dt>APPROACH</dt>
-                <dd>Ask. Make. Play. Reflect. Repeat.</dd>
-              </div>
-            </dl>
-          </div>
-        </section>
+        <Writing />
         <section id="contact" className="contact-section">
-          <p className="eyebrow">03 / THE NEXT GREAT QUESTION</p>
+          <p className="eyebrow">04 / THE NEXT GREAT QUESTION</p>
           <div className="contact-row">
             <h2>
               Let’s make

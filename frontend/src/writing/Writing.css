@@ -1,0 +1,144 @@
+#writing {
+  border-top: 1px solid var(--line);
+}
+#writing .work-toolbar {
+  margin-bottom: 0;
+}
+.writing-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 4%;
+}
+.writing-list article {
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 13px;
+  line-height: 1.5;
+}
+.writing-list article:has(a) { grid-column: 1 / -1; }
+.essay-card {
+  display: grid;
+  grid-template-columns: min(28%, 132px) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(14px, 1.5vw, 24px);
+  width: 100%;
+  padding: 0;
+  border: none;
+  background: transparent;
+  text-align: left;
+}
+.writing-list img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 4;
+}
+
+.writing-list a {
+  display: flex;
+  align-items: center;
+  gap: 5%;
+  justify-content: space-between;
+}
+.writing-list small, .writing-list .read {
+  display: block;
+  color: var(--orange);
+  font: bold 12px/1.45 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: .06em;
+}
+.writing-title {
+  display: block;
+  color: var(--ink);
+  font-size: clamp(18px, 1.65vw, 23px);
+  line-height: 1.13;
+  font-weight: 700;
+  letter-spacing: -.035em;
+  margin: 6px 0;
+  overflow-wrap: anywhere;
+}
+.writing-list a:hover .writing-title,
+.essay-card:hover .writing-title {
+  color: var(--orange);
+}
+.writing-list a > span:last-child {
+  color: var(--orange);
+  font-size: 23px;
+}
+.writing-list .read {
+  color: var(--ink);
+  margin-top: 10px;
+}
+#writing aside {
+  padding-top: 24px;
+  font: italic 19px/1.5 Georgia, serif;
+}
+@media (max-width: 700px) {
+  #writing .brand-symbol { display: none; }
+}
+@media (max-width: 900px) {
+  .writing-list { display: block; }
+  .essay-card { grid-template-columns: min(26%, 106px) minmax(0, 1fr); }
+}
+
+#writing aside a {
+  color: var(--orange);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  white-space: nowrap;
+}
+#writing aside a:hover {
+  color: var(--ink);
+}
+
+html:has(.essay-reader[open]) {
+  overflow: hidden;
+}
+dialog.essay-reader {
+  padding: 0;
+  max-height: 88dvh;
+  overscroll-behavior: contain;
+  --gutter: clamp(18px, 5vw, 40px);
+}
+.reader-bar {
+  position: sticky;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--dark-brown);
+  border-bottom: 1px solid var(--line);
+  padding: 4px 12px 4px var(--gutter);
+}
+.reader-bar .close {
+  position: static;
+  width: 44px;
+  height: 44px;
+}
+.reader-bar .close:hover { color: var(--orange); }
+.reader-copy {
+  padding: 4px var(--gutter) var(--gutter);
+  overflow-wrap: anywhere;
+}
+.reader-copy h2 {
+  color: var(--ink);
+  font-size: clamp(26px, 5vw, 40px);
+  letter-spacing: -.035em;
+  margin-bottom: 14px;
+}
+.reader-copy p {
+  font: 18px/1.7 Georgia, serif;
+  margin: 1.25em 0 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .essay-reader, .essay-reader::backdrop {
+    transition: opacity 180ms ease, transform 180ms ease,
+      display 180ms allow-discrete, overlay 180ms allow-discrete;
+  }
+  .essay-reader:not([open]), .essay-reader:not([open])::backdrop { opacity: 0; }
+  .essay-reader:not([open]) { transform: translateY(12px); }
+  @starting-style {
+    .essay-reader[open], .essay-reader[open]::backdrop { opacity: 0; }
+    .essay-reader[open] { transform: translateY(12px); }
+  }
+}
